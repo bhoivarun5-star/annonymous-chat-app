@@ -1,0 +1,27 @@
+# Build output
+target/
+node_modules/
+
+# Runtime data
+uploads/
+
+# Logs
+*.log
+*.err
+
+# IDE and OS files
+.vscode/
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Secrets
+firebase-adminsdk.json
+privacy-chat-app-17d20-firebase-adminsdk-fbsvc-67eddd44b0.json
+*.secret
+*.key
+
+# Local environment files
+.env
+.env.*

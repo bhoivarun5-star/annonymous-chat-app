@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#08111f" />
+    <title>VeilChat | Sign in</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/styles.css?v=20260329-1" />
+</head>
+<body data-page="auth">
+    <div class="ambient ambient-a"></div>
+    <div class="ambient ambient-b"></div>
+    <div class="ambient ambient-c"></div>
+
+    <div id="toast-stack" class="toast-stack" aria-live="polite" aria-atomic="true"></div>
+    <div id="loading-indicator" class="loading-indicator hidden" aria-hidden="true">
+        <span class="loading-spinner" aria-hidden="true"></span>
+        <span id="loading-label" class="loading-label">Loading...</span>
+    </div>
+
+    <main class="app-shell">
+        <section id="auth-screen" class="auth-screen">
+            <div class="auth-hero panel">
+                <div class="brand-mark">V</div>
+                <p class="eyebrow">Privacy-first anonymous chat</p>
+                <h1>Meet nearby users without exposing private details.</h1>
+                <p class="hero-copy">
+                    VeilChat keeps email, phone number, and exact location private.
+                    Discover people nearby, send a chat request, and talk in real time only after consent.
+                </p>
+                <div class="feature-grid">
+                    <article class="feature-card">
+                        <span>01</span>
+                        <strong>Approximate location</strong>
+                        <p>Only distance labels are shown to other users.</p>
+                    </article>
+                    <article class="feature-card">
+                        <span>02</span>
+                        <strong>Consent first</strong>
+                        <p>Requests must be accepted before a chat opens.</p>
+                    </article>
+                    <article class="feature-card">
+                        <span>03</span>
+                        <strong>Temporary chats</strong>
+                        <p>Inactive conversations are cleaned up automatically.</p>
+                    </article>
+                </div>
+            </div>
+
+            <div class="auth-card panel">
+                <div class="auth-head">
+                    <div>
+                        <p class="eyebrow">Welcome</p>
+                        <h2>Sign in or create an account</h2>
+                    </div>
+                    <button type="button" class="icon-button" data-action="toggle-theme" aria-label="Toggle theme">Theme</button>
+                </div>
+
+                <div class="auth-tabs" role="tablist" aria-label="Authentication tabs">
+                    <button type="button" class="auth-tab active" data-action="auth-tab" data-auth-tab="login">Sign in</button>
+                    <button type="button" class="auth-tab" data-action="auth-tab" data-auth-tab="register">Create account</button>
+                </div>
+
+                <form id="login-form" class="auth-form">
+                    <label>
+                        <span>Email or username</span>
+                        <input type="text" name="identifier" autocomplete="username" placeholder="e.g. neo" required />
+                        <small class="field-error" data-field-error="identifier"></small>
+                    </label>
+                    <label>
+                        <span>Password</span>
+                        <input type="password" name="password" autocomplete="current-password" placeholder="Your password" required />
+                        <small class="field-error" data-field-error="password"></small>
+                    </label>
+                    <button type="submit" class="primary-button">Sign in</button>
+                    <p class="auth-error hidden" data-auth-error="login" aria-live="polite"></p>
+                </form>
+
+                <form id="register-form" class="auth-form hidden">
+                    <label>
+                        <span>Username</span>
+                        <input type="text" name="username" minlength="3" maxlength="32" placeholder="Choose a username" required />
+                        <small class="field-error" data-field-error="username"></small>
+                    </label>
+                    <label>
+                        <span>Email</span>
+                        <input type="email" name="email" autocomplete="email" placeholder="you@example.com" required />
+                        <small class="field-error" data-field-error="email"></small>
+                    </label>
+                    <label>
+                        <span>Password</span>
+                        <input type="password" name="password" minlength="8" maxlength="128" autocomplete="new-password" placeholder="Create a strong password" required />
+                        <small class="field-error" data-field-error="password"></small>
+                    </label>
+                    <div class="two-col">
+                        <label>
+                            <span>Latitude</span>
+                            <input type="number" step="any" name="latitude" placeholder="Optional" />
+                            <small class="field-error" data-field-error="latitude"></small>
+                        </label>
+                        <label>
+                            <span>Longitude</span>
+                            <input type="number" step="any" name="longitude" placeholder="Optional" />
+                            <small class="field-error" data-field-error="longitude"></small>
+                        </label>
+                    </div>
+                    <label class="check-row">
+                        <input type="checkbox" name="discoverable" checked />
+                        <span>Let nearby discovery find me</span>
+                    </label>
+                    <div class="inline-actions">
+                        <button type="button" class="ghost-button" data-action="fill-register-location">Use browser location</button>
+                        <button type="submit" class="primary-button">Create account</button>
+                    </div>
+                    <p class="auth-error hidden" data-auth-error="register" aria-live="polite"></p>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <script src="/js/app.js?v=20260329-1" defer></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+target
+uploads
+*.log
+*.err
+.git
+.gitignore
+.vscode
+.idea
+*.iml
+.env
+.env.*
+firebase-adminsdk.json
+privacy-chat-app-17d20-firebase-adminsdk-fbsvc-67eddd44b0.json

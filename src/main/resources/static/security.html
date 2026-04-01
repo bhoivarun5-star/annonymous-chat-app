@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#08111f" />
+    <title>VeilChat | Security</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/styles.css?v=20260329-1" />
+</head>
+<body data-page="security">
+    <div class="ambient ambient-a"></div>
+    <div class="ambient ambient-b"></div>
+    <div class="ambient ambient-c"></div>
+
+    <div id="toast-stack" class="toast-stack" aria-live="polite" aria-atomic="true"></div>
+    <div id="loading-indicator" class="loading-indicator hidden" aria-hidden="true">
+        <span class="loading-spinner" aria-hidden="true"></span>
+        <span id="loading-label" class="loading-label">Loading...</span>
+    </div>
+
+    <main class="app-shell">
+        <section id="app-screen" class="workspace">
+            <header class="topbar panel">
+                <div class="brand-inline">
+                    <div class="brand-mini">V</div>
+                    <div>
+                        <strong>VeilChat</strong>
+                        <span>Anonymous nearby chat</span>
+                    </div>
+                </div>
+                <div class="topbar-actions">
+                    <span id="connection-pill" class="status-pill is-warn">Connecting</span>
+                    <span id="user-pill" class="user-pill"></span>
+                    <button type="button" class="icon-button" data-view="home" aria-label="Open home">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M4 11.5 12 5l8 6.5V20a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+                        </svg>
+                    </button>
+                    <button type="button" class="icon-button is-active" data-view="security" aria-label="Open trust center" aria-current="page">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M12 3 5.5 5.8V11c0 4.7 3 8.9 6.5 10 3.5-1.1 6.5-5.3 6.5-10V5.8L12 3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+                            <path d="M9.2 11.9 11 13.7 14.8 9.9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                    </button>
+                    <button type="button" class="icon-button" data-action="enable-notifications" aria-label="Enable notifications">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M12 4a5 5 0 0 0-5 5v3.2c0 .7-.2 1.4-.6 2L5 16h14l-1.4-1.8c-.4-.6-.6-1.3-.6-2V9a5 5 0 0 0-5-5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+                            <path d="M10 18a2 2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                        </svg>
+                    </button>
+                    <button type="button" class="icon-button" data-action="toggle-theme" aria-label="Toggle theme">Theme</button>
+                    <button type="button" class="ghost-button" data-action="logout">Logout</button>
+                </div>
+            </header>
+
+            <div class="workspace-grid">
+                <aside class="sidebar panel">
+                    <div id="sidebar-controls" class="sidebar-controls"></div>
+                    <div id="sidebar-list" class="sidebar-list"></div>
+                </aside>
+
+                <section class="main-panel panel">
+                    <div id="content-header" class="panel-header"></div>
+                    <div id="content-body" class="panel-body"></div>
+                </section>
+            </div>
+        </section>
+    </main>
+
+    <div id="modal-layer" class="modal-layer hidden"></div>
+
+    <div id="call-overlay" class="call-overlay hidden" aria-hidden="true">
+        <div class="call-panel panel">
+            <div class="call-visuals">
+                <video id="remote-video" autoplay playsinline></video>
+                <video id="local-video" autoplay playsinline muted></video>
+            </div>
+            <div class="call-meta">
+                <div>
+                    <p class="eyebrow">Call</p>
+                    <h3 id="call-title">No active call</h3>
+                    <p id="call-status">Waiting</p>
+                </div>
+                <div class="call-actions">
+                    <button type="button" class="ghost-button hidden" data-action="accept-call">Accept</button>
+                    <button type="button" class="ghost-button hidden" data-action="decline-call">Decline</button>
+                    <button type="button" class="ghost-button hidden" data-action="mute-call">Mute</button>
+                    <button type="button" class="ghost-button hidden" data-action="camera-call">Camera</button>
+                    <button type="button" class="ghost-button hidden" data-action="end-call">End</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <input id="file-input" type="file" hidden accept="image/*,video/*,.pdf,.txt,.doc,.docx,.xls,.xlsx,.ppt,.pptx" />
+    <script src="/js/app.js?v=20260329-1" defer></script>
+</body>
+</html>

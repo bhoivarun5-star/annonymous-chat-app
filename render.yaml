@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: privacy-chat-app
+    runtime: docker
+    plan: free
+    autoDeploy: true
+    dockerfilePath: Dockerfile
+    healthCheckPath: /api/health
+    envVars:
+      - key: APP_JWT_SECRET
+        generateValue: true
+      - key: APP_ENCRYPTION_SECRET
+        generateValue: true
